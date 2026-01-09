@@ -8,16 +8,12 @@ import BookShowcase from "./BookShowcase";
 import EducationSection from "./EducationSection";
 import SkillsStatsSection from "./SkillsStatsSection";
 import Footer from "./Footer";
-import ScreenSizeGuard from "./ScreenSizeGuard";
-import ScrollBanner from "./ScrollBanner";
 import BlogsPage from "./BlogsPage";
 import Loader from "./Loader";
 
-// Wrapper that creates a scroll-based transition where Experience
-// slides up and sits on top of Skills as the user scrolls.
 function SkillsExperienceStack() {
   const containerRef = useRef(null);
-  const [progress, setProgress] = useState(0); // 0 = only Skills, 1 = Experience fully on top
+  const [progress, setProgress] = useState(0); 
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,18 +39,15 @@ function SkillsExperienceStack() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const translateY = (1 - progress) * 100; // from 100% (bottom) to 0%
+  const translateY = (1 - progress) * 100; 
 
   return (
     <div ref={containerRef} className="relative h-[200vh]">
-      {/* Stick the viewport while we play the animation */}
       <div className="sticky top-0 h-screen overflow-hidden">
-        {/* Base layer: Skills */}
         <div className="absolute inset-0">
           <Skills />
         </div>
 
-        {/* Top layer: Experience (slides up over Skills) */}
         <div
           className="absolute inset-0 will-change-transform hidden min-[639px]:block"
           style={{
@@ -76,7 +69,7 @@ function App() {
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 3000);
 
     return () => clearTimeout(timer);
   }, []);
@@ -97,7 +90,6 @@ function App() {
               <BookShowcase />
               <EducationSection />
               <SkillsStatsSection />
-              {/* <ScrollBanner /> */}
               <Footer />
             </div>
           

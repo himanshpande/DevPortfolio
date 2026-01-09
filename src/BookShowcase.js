@@ -35,7 +35,7 @@ const books = [
 
 export default function BookShowcase() {
   const containerRef = useRef(null);
-  const [progress, setProgress] = useState(0); // 0 → first book, 1 → last book
+  const [progress, setProgress] = useState(0); 
 
   useEffect(() => {
     const handleScroll = () => {
@@ -61,7 +61,7 @@ export default function BookShowcase() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const maxShift = (books.length - 1) * 320; // pixels to move horizontally
+  const maxShift = (books.length - 1) * 320; 
   const translateX = -progress * maxShift;
 
   return (
@@ -70,7 +70,6 @@ export default function BookShowcase() {
       className="relative h-[220vh] bg-gradient-to-br from-slate-900 via-slate-950 to-black text-white"
     >
       <div className="sticky top-0 h-screen flex flex-col">
-        {/* Header */}
         <div className="px-6 sm:px-12 pt-24 pb-6 sm:pb-10">
           <div className="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-xs sm:text-sm font-semibold text-emerald-300 border border-emerald-500/40 mb-3">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -88,7 +87,6 @@ export default function BookShowcase() {
           </p>
         </div>
 
-        {/* Horizontal slider */}
         <div className="relative flex-1 overflow-hidden">
           <div
             className="absolute inset-y-0 left-0 flex items-center"
@@ -146,8 +144,6 @@ export default function BookShowcase() {
               ))}
             </div>
           </div>
-
-          {/* Gradient edges */}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-slate-900 via-slate-900/60 to-transparent" />
           <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-slate-900 via-slate-900/60 to-transparent" />
         </div>

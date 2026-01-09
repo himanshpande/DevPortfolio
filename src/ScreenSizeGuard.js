@@ -2,10 +2,6 @@
 
 import { useState, useEffect } from "react"
 
-/**
- * ScreenSizeGuard Component
- * Blocks access to the app when screen size is below specified dimensions
- */
 export default function ScreenSizeGuard({ children, minWidth = 1000, minHeight = 815 }) {
   const [isScreenTooSmall, setIsScreenTooSmall] = useState(false)
   const [isChecking, setIsChecking] = useState(true)
@@ -61,9 +57,7 @@ export default function ScreenSizeGuard({ children, minWidth = 1000, minHeight =
   return <>{children}</>
 }
 
-/**
- * Warning Page UI Component
- */
+
 function WarningPage({ minWidth, minHeight }) {
   const [dimensions, setDimensions] = useState({
     width: window.innerWidth,
@@ -122,14 +116,13 @@ function WarningPage({ minWidth, minHeight }) {
           </div>
         </div>
 
-        {/* Current Dimensions */}
+
         <div className="text-xs text-muted-foreground space-y-1">
           <p className="font-medium">
             Current: {dimensions.width}px × {dimensions.height}px
           </p>
         </div>
 
-        {/* Scroll Indicator */}
         <div className="pt-4 flex flex-col items-center gap-2">
           <p className="text-xs font-medium text-muted-foreground">Scroll up to return</p>
           <i className="fa-solid fa-arrow-up text-primary animate-bounce text-lg"></i>

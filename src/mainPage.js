@@ -30,21 +30,20 @@ export default function Home({ onShowBlogs }) {
   return (
     <main className="min-h-screen bg-gray-50">
 
-      {/* HEADER */}
       <header className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 py-5">
-        {/* Logo */}
+
         <div className="w-12 h-12 bg-black flex items-center justify-center rounded-full text-white font-bold text-lg hover:bg-blue-600 transition-all cursor-pointer">
           H
         </div>
 
-        {/* Navbar Icons */}
+
         <nav className="hidden min-[675px]:flex absolute left-1/2 -translate-x-1/2">
           <div className="flex items-center gap-3 bg-black px-8 py-3 rounded-full">
             {navItems.map((item, index) => (
               <button
                 key={item.id}
                 onClick={() => {
-                  // Third icon (index 2) opens blogs page
+
                   if (index === 2 && onShowBlogs) {
                     onShowBlogs();
                   }
@@ -57,7 +56,7 @@ export default function Home({ onShowBlogs }) {
           </div>
         </nav>
 
-        {/* Social Icons */}
+
         <div className="hidden min-[639px]:flex items-center gap-4">
           {socialItems.map((item, index) => (
             item.url ? (
@@ -74,7 +73,7 @@ export default function Home({ onShowBlogs }) {
               <button
                 key={item.id}
                 onClick={() => {
-                  // Third icon (index 2 - blogs/book icon) opens blogs page
+
                   if (index === 2 && onShowBlogs) {
                     onShowBlogs();
                   }
@@ -88,16 +87,16 @@ export default function Home({ onShowBlogs }) {
         </div>
       </header>
 
-      {/* HERO SECTION */}
+
       <section className="min-h-screen flex flex-col items-center justify-center pt-32 px-4 text-center">
 
-        {/* Badge */}
+
         <div className="mb-8 flex items-center gap-2 bg-white px-4 py-2 border rounded-full">
           <span className="w-2 h-2 bg-green-500 rounded-full"></span>
           <span className="text-gray-700 text-sm font-medium">Open to Opportunities</span>
         </div>
 
-        {/* HEADING WITH PER-LETTER HOVER ANIMATION */}
+
         <h1
           className="text-5xl sm:text-6xl font-black text-gray-900 mb-6 transition-transform duration-300"
           style={{ transform: "scale(1)" }}
@@ -120,39 +119,39 @@ export default function Home({ onShowBlogs }) {
           </span>
         </h1>
 
-        {/* Subtitle */}
+
         <p
           className="max-w-xl text-gray-600 text-lg mb-12"
           style={{ animation: "slideUp 0.8s ease-out 0.2s both" }}
         >
-         Frontend Engineer skilled in React, Redux, Tailwind, Bootstrap, Node.js, and manual/automation testing.I also work as a freelance developer, building fast and modern web experiences.
+          Frontend Engineer skilled in React, Redux, Tailwind, Bootstrap, Node.js, and manual/automation testing.I also work as a freelance developer, building fast and modern web experiences.
           <br />currently working on my own project bugstrack.
         </p>
 
-        {/* CONNECT BUTTON */}
-<a
-  href="https://mail.google.com/mail/u/0/#sent?compose=CllgCKCDlVVzxsxpXFPGGpptWmzWtjFgVJNZMGstDWCRPFfhPdllpbfPMtbdJDHsxmTXgPDXKfL"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <button
-    onMouseEnter={() => setIsButtonHovered(true)}
-    onMouseLeave={() => setIsButtonHovered(false)}
-    className="px-8 py-3 bg-black text-white rounded-full text-lg hover:bg-blue-600 transition-all transform hover:scale-105 mb-28"
-    style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}
-  >
-    Let's Connect
-    <span
-      className="inline-block ml-2 transition-transform"
-      style={{ transform: isButtonHovered ? "rotate(45deg)" : "rotate(0deg)" }}
-    >
-      ↗
-    </span>
-  </button>
-</a>
+
+        <a
+          href="https://mail.google.com/mail/u/0/#sent?compose=CllgCKCDlVVzxsxpXFPGGpptWmzWtjFgVJNZMGstDWCRPFfhPdllpbfPMtbdJDHsxmTXgPDXKfL"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button
+            onMouseEnter={() => setIsButtonHovered(true)}
+            onMouseLeave={() => setIsButtonHovered(false)}
+            className="px-8 py-3 bg-black text-white rounded-full text-lg hover:bg-blue-600 transition-all transform hover:scale-105 mb-28"
+            style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}
+          >
+            Let's Connect
+            <span
+              className="inline-block ml-2 transition-transform"
+              style={{ transform: isButtonHovered ? "rotate(45deg)" : "rotate(0deg)" }}
+            >
+              ↗
+            </span>
+          </button>
+        </a>
 
 
-        {/* Scroll */}
+
         <p className="text-gray-500">Explore my work</p>
 
         <button
@@ -175,7 +174,7 @@ export default function Home({ onShowBlogs }) {
         </button>
       </section>
 
-   
+
       <footer className="fixed bottom-8 left-8 text-blue-600 font-semibold cursor-pointer group">
       </footer>
 

@@ -1,18 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
-import ScrollBanner from "./ScrollBanner";
 
 const skills = [
-  { name: "React", level: 20, color: "#22c55e" }, 
-  { name: "Tailwind CSS", level: 10, color: "#0ea5e9" }, 
-  { name: "CSS", level: 10, color: "#6366f1" }, 
-  { name: "Bootstrap", level: 7, color: "#a855f7" }, 
+  { name: "React", level: 20, color: "#22c55e" },
+  { name: "Tailwind CSS", level: 10, color: "#0ea5e9" },
+  { name: "CSS", level: 10, color: "#6366f1" },
+  { name: "Bootstrap", level: 7, color: "#a855f7" },
   { name: "JavaScript", level: 16, color: "#f97316" },
-  { name: "TypeScript", level: 12, color: "#3b82f6" }, 
-  { name: "Manual QA/Unit Testing", level: 6, color: "#ec4899" }, 
-  { name: "Automation", level: 5, color: "#14b8a6" }, 
+  { name: "TypeScript", level: 12, color: "#3b82f6" },
+  { name: "Manual QA/Unit Testing", level: 6, color: "#ec4899" },
+  { name: "Automation", level: 5, color: "#14b8a6" },
   { name: "Testing & Debugging", level: 5, color: "#eab308" },
   { name: "Documentation", level: 7, color: "#eab308" },
-  {name:"Express",level:2,color:"#14b8a6"} 
+  { name: "Express", level: 2, color: "#14b8a6" }
 
 ];
 
@@ -107,7 +106,7 @@ export default function SkillsStatsSection() {
       className="bg-slate-100 py-16 sm:py-20 px-4 sm:px-8 relative z-20"
     >
       <div className="max-w-5xl mx-auto text-slate-900">
-    
+
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/40 text-xs sm:text-sm font-semibold mb-2 text-emerald-200">
@@ -127,7 +126,7 @@ export default function SkillsStatsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-[auto,minmax(0,1.2fr)] gap-8 md:gap-10 items-center">
-     
+
           <div className="flex justify-center">
             <div
               className="relative w-52 h-52 sm:w-60 sm:h-60"
@@ -150,8 +149,8 @@ export default function SkillsStatsSection() {
                   >
                     {slices.map(({ skill, startAngle, endAngle, midAngle }, i) => {
                       const isActive = hoveredIndex === i;
-                      const offset = isActive ? 18 : 0; 
-                      const scaleSlice = isActive ? 1.08 : 1; 
+                      const offset = isActive ? 18 : 0;
+                      const scaleSlice = isActive ? 1.08 : 1;
                       const rad = (midAngle * Math.PI) / 180;
                       const dx = Math.cos(rad) * offset;
                       const dy = Math.sin(rad) * offset;
@@ -202,11 +201,11 @@ export default function SkillsStatsSection() {
                     })()}
                   </g>
 
-              
+
                   <circle cx="120" cy="120" r="48" fill="#f9fafb" />
                 </svg>
 
-           
+
                 <div className="pointer-events-none absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white/90 flex flex-col items-center justify-center border border-slate-300">
                   <span className="text-[10px] uppercase tracking-[0.14em] text-slate-500">
                     {hoveredIndex != null ? "Skill" : "Focus"}
@@ -226,7 +225,7 @@ export default function SkillsStatsSection() {
             </div>
           </div>
 
-     
+
           <div className="w-full max-w-md mx-auto md:mx-0">
             <div className="grid grid-cols-2 gap-2 text-[11px] sm:text-xs text-slate-800">
               {skills.map((skill, index) => {
@@ -237,11 +236,10 @@ export default function SkillsStatsSection() {
                     type="button"
                     onMouseEnter={() => setHoveredIndex(index)}
                     onMouseLeave={() => setHoveredIndex(null)}
-                    className={`flex items-center gap-2 rounded-full px-2.5 py-1 border text-left transition-colors ${
-                      isActive
+                    className={`flex items-center gap-2 rounded-full px-2.5 py-1 border text-left transition-colors ${isActive
                         ? "bg-emerald-50 border-emerald-400 text-slate-900"
                         : "bg-white border-slate-200 text-slate-800"
-                    }`}
+                      }`}
                   >
                     <span
                       className="w-3 h-3 rounded-full flex-shrink-0"
@@ -260,8 +258,8 @@ export default function SkillsStatsSection() {
       </div>
 
     </section>
-    
-    
+
+
   );
 }
 

@@ -37,7 +37,7 @@ export default function SkillsBubbles() {
     const W = rect.width
     const H = rect.height
 
-    const radiusFor = (label) => 55 // SAME pill size as screenshot
+    const radiusFor = (label) => 55
 
     nodesRef.current = labels.map((label, i) => ({
       id: i,
@@ -151,7 +151,7 @@ export default function SkillsBubbles() {
     }
   }
 
-  // dragging
+
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
@@ -230,7 +230,7 @@ export default function SkillsBubbles() {
 
   return (
     <div className="flex flex-col lg:flex-row w-full min-h-[420px] lg:h-[520px]">
-      {/* LEFT AREA */}
+
       <div
         ref={containerRef}
         className="relative flex-1 overflow-hidden min-h-[260px] sm:min-h-[320px]"
@@ -269,7 +269,7 @@ export default function SkillsBubbles() {
         ))}
       </div>
 
-      {/* RIGHT PANEL */}
+
       <div className="w-full lg:w-[360px] bg-[#f3f2e6] border-t lg:border-t-0 lg:border-l border-[#2d3a1e] p-6 lg:p-8 flex flex-col justify-between">
         <div>
           <h1 className="text-2xl font-bold text-[#2a3818] mb-4">So, what do I even do?</h1>
@@ -281,15 +281,15 @@ export default function SkillsBubbles() {
         </div>
 
         <a
-  href="https://www.linkedin.com/in/himanshu-pandey-27273a216"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <button className="flex items-center gap-3 px-5 py-3 rounded-full bg-lime-300 border border-[#2e381b] hover:scale-105 transition">
-    <span className="w-7 h-7 bg-red-400 rounded-full flex items-center justify-center text-white">→</span>
-    <span className="font-semibold text-[#2c371b]">Get in touch</span>
-  </button>
-</a>
+          href="https://www.linkedin.com/in/himanshu-pandey-27273a216"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button className="flex items-center gap-3 px-5 py-3 rounded-full bg-lime-300 border border-[#2e381b] hover:scale-105 transition">
+            <span className="w-7 h-7 bg-red-400 rounded-full flex items-center justify-center text-white">→</span>
+            <span className="font-semibold text-[#2c371b]">Get in touch</span>
+          </button>
+        </a>
 
       </div>
     </div>

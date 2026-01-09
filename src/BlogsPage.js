@@ -1,6 +1,4 @@
 import React, { useState } from "react";
-
-// Hardcoded blog data
 const blogsData = [
   {
     id: 1,
@@ -573,7 +571,7 @@ These interviews provide valuable insights for anyone building products.`
   }
 ];
 
-// All available categories
+
 const categories = [
   "All",
   "Success Stories",
@@ -594,26 +592,25 @@ export default function BlogsPage({ onBack }) {
   const [selectedBlog, setSelectedBlog] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Filter blogs based on selected category
-  const filteredBlogs = selectedCategory === "All" 
-    ? blogsData 
+
+  const filteredBlogs = selectedCategory === "All"
+    ? blogsData
     : blogsData.filter(blog => blog.category === selectedCategory);
 
-  // Handle blog click
+
   const handleBlogClick = (blog) => {
     setSelectedBlog(blog);
     setIsModalOpen(true);
-    document.body.style.overflow = 'hidden'; // Prevent background scrolling
+    document.body.style.overflow = 'hidden';
   };
 
-  // Handle modal close
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setSelectedBlog(null);
-    document.body.style.overflow = 'unset'; // Restore scrolling
+    document.body.style.overflow = 'unset';
   };
 
-  // Handle Escape key to close modal
   React.useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === 'Escape' && isModalOpen) {
@@ -626,7 +623,7 @@ export default function BlogsPage({ onBack }) {
     }
   }, [isModalOpen]);
 
-  // Format date for display
+
   const formatDate = (dateString) => {
     return `Published ${dateString}`;
   };
@@ -634,7 +631,7 @@ export default function BlogsPage({ onBack }) {
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
+
         <div className="mb-12">
           <div className="flex items-center gap-4 mb-4">
             {onBack && (
@@ -669,7 +666,7 @@ export default function BlogsPage({ onBack }) {
           </div>
         </div>
 
-        {/* Category Filters */}
+
         <div className="mb-10">
           <h2 className="text-sm font-medium text-slate-500 mb-4">
             Explore by categories
@@ -679,11 +676,10 @@ export default function BlogsPage({ onBack }) {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                  selectedCategory === category
+                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${selectedCategory === category
                     ? "bg-slate-900 text-white shadow-md"
                     : "bg-white text-slate-700 border border-slate-200 hover:border-slate-300 hover:bg-slate-50"
-                }`}
+                  }`}
               >
                 {category}
               </button>
@@ -691,7 +687,7 @@ export default function BlogsPage({ onBack }) {
           </div>
         </div>
 
-        {/* Blog Grid */}
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredBlogs.map((blog) => (
             <article
@@ -699,14 +695,14 @@ export default function BlogsPage({ onBack }) {
               onClick={() => handleBlogClick(blog)}
               className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group"
             >
-              {/* Thumbnail */}
+
               <div className="relative h-48 sm:h-56 overflow-hidden">
                 <img
                   src={blog.thumbnail}
                   alt={blog.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                 />
-                {/* Title overlay on thumbnail */}
+
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-4">
                   <h3 className="text-white font-bold text-lg sm:text-xl line-clamp-2">
                     {blog.title}
@@ -714,7 +710,7 @@ export default function BlogsPage({ onBack }) {
                 </div>
               </div>
 
-              {/* Content */}
+
               <div className="p-6">
                 <div className="text-xs text-slate-500 mb-3">
                   {formatDate(blog.date)}
@@ -731,7 +727,7 @@ export default function BlogsPage({ onBack }) {
           ))}
         </div>
 
-        {/* Empty State */}
+
         {filteredBlogs.length === 0 && (
           <div className="text-center py-16">
             <p className="text-slate-500 text-lg">No blogs found in this category.</p>
@@ -739,22 +735,22 @@ export default function BlogsPage({ onBack }) {
         )}
       </div>
 
-      {/* Modal for Full Article */}
+
       {isModalOpen && selectedBlog && (
         <div
           className="fixed inset-0 z-50 overflow-y-auto"
           onClick={handleCloseModal}
         >
-          {/* Backdrop */}
+
           <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" />
 
-          {/* Modal Content */}
+
           <div className="relative min-h-screen flex items-center justify-center p-4">
             <div
               className="relative bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Close Button */}
+
               <button
                 onClick={handleCloseModal}
                 className="absolute top-4 right-4 z-10 w-10 h-10 flex items-center justify-center rounded-full bg-white/90 hover:bg-white shadow-lg transition-colors"
@@ -775,7 +771,7 @@ export default function BlogsPage({ onBack }) {
                 </svg>
               </button>
 
-              {/* Article Header Image */}
+
               <div className="relative h-64 sm:h-80 overflow-hidden">
                 <img
                   src={selectedBlog.thumbnail}
@@ -790,9 +786,7 @@ export default function BlogsPage({ onBack }) {
                 </div>
               </div>
 
-              {/* Article Content */}
               <div className="p-8">
-                {/* Meta Information */}
                 <div className="flex flex-wrap items-center gap-4 mb-8 pb-6 border-b border-slate-200">
                   <div className="text-sm text-slate-500">
                     {formatDate(selectedBlog.date)}
@@ -810,11 +804,10 @@ export default function BlogsPage({ onBack }) {
                   </div>
                 </div>
 
-                {/* Article Body */}
                 <div className="prose prose-slate max-w-none">
                   {selectedBlog.content.split('\n').map((paragraph, index) => {
                     const trimmed = paragraph.trim();
-                    
+
                     if (trimmed.startsWith('# ')) {
                       return (
                         <h1 key={index} className="text-3xl font-black text-slate-900 mt-10 mb-6 first:mt-0">
@@ -842,7 +835,6 @@ export default function BlogsPage({ onBack }) {
                     } else if (trimmed === '') {
                       return <div key={index} className="h-4" />;
                     } else if (trimmed.startsWith('**') && trimmed.endsWith('**')) {
-                      // Bold text
                       return (
                         <p key={index} className="text-slate-700 leading-relaxed mb-4">
                           <strong>{trimmed.substring(2, trimmed.length - 2)}</strong>

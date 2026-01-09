@@ -8,7 +8,6 @@ export default function ComingSoon({ onBack }) {
     seconds: 0,
   });
 
-  // Set target date (30 days from now)
   const targetDate = new Date();
   targetDate.setDate(targetDate.getDate() + 30);
 
@@ -42,7 +41,7 @@ export default function ComingSoon({ onBack }) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-slate-50 to-emerald-100 flex items-center justify-center px-4 relative overflow-hidden">
-      {/* Decorative gradient spheres */}
+
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 left-10 w-64 h-64 bg-emerald-200/30 rounded-full blur-3xl"></div>
         <div className="absolute bottom-20 right-10 w-80 h-80 bg-emerald-300/20 rounded-full blur-3xl"></div>
@@ -50,20 +49,18 @@ export default function ComingSoon({ onBack }) {
       </div>
 
       <div className="relative z-10 max-w-4xl w-full text-center">
-        {/* Subtitle */}
         <p className="text-slate-600 text-lg sm:text-xl mb-4 font-medium">
           Something great is on the way
         </p>
 
-        {/* Main Heading */}
+
         <h1 className="text-6xl sm:text-7xl md:text-8xl font-thin text-slate-900 mb-12 tracking-tight">
           COMING SOON
         </h1>
 
-        {/* Countdown Timer */}
         <div className="mb-16">
           <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8">
-            {/* Days */}
+
             <div className="flex flex-col items-center">
               <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-900 mb-2">
                 {formatTime(timeLeft.days)}
@@ -73,12 +70,12 @@ export default function ComingSoon({ onBack }) {
               </div>
             </div>
 
-            {/* Separator */}
+
             <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-400">
               :
             </div>
 
-            {/* Hours */}
+
             <div className="flex flex-col items-center">
               <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-900 mb-2">
                 {formatTime(timeLeft.hours)}
@@ -88,12 +85,12 @@ export default function ComingSoon({ onBack }) {
               </div>
             </div>
 
-            {/* Separator */}
+
             <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-400">
               :
             </div>
 
-            {/* Minutes */}
+
             <div className="flex flex-col items-center">
               <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-900 mb-2">
                 {formatTime(timeLeft.minutes)}
@@ -103,12 +100,12 @@ export default function ComingSoon({ onBack }) {
               </div>
             </div>
 
-            {/* Separator */}
+
             <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-400">
               :
             </div>
 
-            {/* Seconds */}
+
             <div className="flex flex-col items-center">
               <div className="text-4xl sm:text-5xl md:text-6xl font-mono font-semibold text-slate-900 mb-2">
                 {formatTime(timeLeft.seconds)}
@@ -120,7 +117,7 @@ export default function ComingSoon({ onBack }) {
           </div>
         </div>
 
-        {/* Back Button - Centered at the end */}
+
         {onBack && (
           <div className="flex justify-center">
             <button
