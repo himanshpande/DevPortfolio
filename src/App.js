@@ -11,6 +11,7 @@ import Footer from "./Footer";
 import ScreenSizeGuard from "./ScreenSizeGuard";
 import ScrollBanner from "./ScrollBanner";
 import BlogsPage from "./BlogsPage";
+import Loader from "./Loader";
 
 // Wrapper that creates a scroll-based transition where Experience
 // slides up and sits on top of Skills as the user scrolls.
@@ -70,6 +71,19 @@ function SkillsExperienceStack() {
 
 function App() {
   const [showBlogs, setShowBlogs] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isLoading) {
+    return <Loader />;
+  }
 
   return (
     <div>
