@@ -8,16 +8,13 @@ import BookShowcase from "./BookShowcase";
 import EducationSection from "./EducationSection";
 import SkillsStatsSection from "./SkillsStatsSection";
 import Footer from "./Footer";
-import ScreenSizeGuard from "./ScreenSizeGuard";
-import ScrollBanner from "./ScrollBanner";
 import BlogsPage from "./BlogsPage";
+import AdminBlogsPage from "./AdminBlogsPage";
 import Loader from "./Loader";
 
-// Wrapper that creates a scroll-based transition where Experience
-// slides up and sits on top of Skills as the user scrolls.
 function SkillsExperienceStack() {
   const containerRef = useRef(null);
-  const [progress, setProgress] = useState(0); // 0 = only Skills, 1 = Experience fully on top
+  const [progress, setProgress] = useState(0); 
 
   useEffect(() => {
     const handleScroll = () => {
@@ -43,18 +40,15 @@ function SkillsExperienceStack() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const translateY = (1 - progress) * 100; // from 100% (bottom) to 0%
+  const translateY = (1 - progress) * 100; 
 
   return (
     <div ref={containerRef} className="relative h-[200vh]">
-      {/* Stick the viewport while we play the animation */}
       <div className="sticky top-0 h-screen overflow-hidden">
-        {/* Base layer: Skills */}
         <div className="absolute inset-0">
           <Skills />
         </div>
 
-        {/* Top layer: Experience (slides up over Skills) */}
         <div
           className="absolute inset-0 will-change-transform hidden min-[639px]:block"
           style={{
@@ -72,16 +66,63 @@ function SkillsExperienceStack() {
 function App() {
   const [showBlogs, setShowBlogs] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2000);
+    }, 3000);
+
+    // Check if user is already logged in
+    const checkAuth = async () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        const token = localStorage.getItem("token");
+
+        if (storedUser && token) {
+          const userData = JSON.parse(storedUser);
+          setUser(userData);
+
+          // Verify token with backend
+          const response = await fetch("http://localhost:5000/api/auth/me", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            credentials: "include",
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            setUser(data.user || userData);
+          } else {
+            // Token invalid, clear storage
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            setUser(null);
+          }
+        }
+      } catch (err) {
+        console.error("Error checking auth:", err);
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setUser(null);
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+
+    checkAuth();
 
     return () => clearTimeout(timer);
   }, []);
 
-  if (isLoading) {
+  const handleAuthSuccess = (userData) => {
+    setUser(userData);
+    setShowBlogs(true);
+  };
+
+  if (isLoading || checkingAuth) {
     return <Loader />;
   }
 
@@ -89,7 +130,7 @@ function App() {
     <div>
       {!showBlogs ? (
         <>
-          <Home onShowBlogs={() => setShowBlogs(true)} />
+          <Home onShowBlogs={() => setShowBlogs(true)} onAuthSuccess={handleAuthSuccess} />
           
             <div className="hidden min-[639px]:block">
               <SkillsExperienceStack />
@@ -97,13 +138,14 @@ function App() {
               <BookShowcase />
               <EducationSection />
               <SkillsStatsSection />
-              {/* <ScrollBanner /> */}
               <Footer />
             </div>
           
         </>
+      ) : user?.isAdmin ? (
+        <AdminBlogsPage onBack={() => setShowBlogs(false)} user={user} />
       ) : (
-        <BlogsPage onBack={() => setShowBlogs(false)} />
+        <BlogsPage onBack={() => setShowBlogs(false)} user={user} />
       )}
     </div>
   );

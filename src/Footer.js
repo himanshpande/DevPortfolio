@@ -1,11 +1,9 @@
 import React from "react";
 
 export default function Footer() {
-  // const navLinks = ["Work", "Skills", "Books", "About", "Contact"];
 
   return (
     <footer className="relative overflow-hidden bg-slate-950 text-slate-50 pt-14 pb-8 px-4 sm:px-8 mt-24">
-      {/* background layer mixing dots + gradient band */}
       <div
         className="absolute inset-0 opacity-60"
         style={{
@@ -17,14 +15,11 @@ export default function Footer() {
       <div className="absolute inset-x-0 -top-32 h-64 bg-gradient-to-br from-emerald-400/20 via-sky-400/10 to-amber-300/20 blur-3xl pointer-events-none" />
 
       <div className="relative max-w-6xl mx-auto">
-        {/* top row */}
+
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 border-b border-white/10 pb-10">
-          {/* brand + line */}
+
           <div className="space-y-4 max-w-md">
-            {/* <div className="inline-flex items-center gap-3 px-3 py-1 rounded-full bg-black/60 border border-emerald-300/50 text-xs sm:text-sm font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Designing through Pixels & Passion
-            </div> */}
+
 
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-black leading-tight">
               Let’s turn{" "}
@@ -41,18 +36,9 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* pill nav + CTA */}
+
           <div className="flex flex-col items-start md:items-end gap-4">
-            {/* <div className="inline-flex flex-wrap gap-2 rounded-full bg-slate-900/80 border border-slate-700/70 px-3 py-2">
-              {navLinks.map((item) => (
-                <button
-                  key={item}
-                  className="px-3 py-1 rounded-full text-xs sm:text-sm text-slate-200 hover:text-emerald-300 hover:bg-slate-800/90 transition-colors"
-                >
-                  {item}
-                </button>
-              ))}
-            </div> */}
+
 
             <a
               href="https://www.upwork.com/freelancers/~0125e765973f5d980b"
@@ -117,28 +103,14 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* bottom bar */}
+
         <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] sm:text-xs text-slate-400">
           <div className="flex items-center gap-2">
-            {/* <span className="text-base">👁</span> */}
-            {/* <span>
-              Crafted in React & Tailwind — inspired by dashboards, reading logs
-              and playful physics.
-            </span> */}
 
-            
+
+
           </div>
-          {/* <div className="flex flex-wrap gap-3 sm:gap-4">
-            <span className="hover:text-slate-200 cursor-pointer">
-              Dribbble‑style shots
-            </span>
-            <span className="hover:text-slate-200 cursor-pointer">
-              Framer‑ready prototypes
-            </span>
-            <span className="hover:text-slate-200 cursor-pointer">
-              Resume & case studies
-            </span>
-          </div> */}
+
         </div>
       </div>
     </footer>

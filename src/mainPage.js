@@ -1,6 +1,8 @@
 import React, { useState } from "react";
+import AuthForm from "./AuthForm";
 
-export default function Home({ onShowBlogs }) {
+export default function Home({ onShowBlogs, onAuthSuccess }) {
+  const [showAuth, setShowAuth] = useState(false);
   const [isButtonHovered, setIsButtonHovered] = useState(false);
   const [isScrollHovered, setIsScrollHovered] = useState(false);
   const [hoveredLetter, setHoveredLetter] = useState(null);
@@ -15,7 +17,7 @@ export default function Home({ onShowBlogs }) {
   ];
 
   const socialItems = [
-    { id: "linkedin", path: "M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 11-4 0 2 2 0 014 0z", url: "https://www.linkedin.com/in/himanshu-pandey-" },
+    { id: " ", path: "M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z M4 6a2 2 0 11-4 0 2 2 0 014 0z", url: "https://www.linkedin.com/in/himanshu-pandey-" },
     { id: "github", path: "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22", url: "https://github.com/himanshpande" },
     { id: "blogs", path: "M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253", url: "https://your-blog-url.com" },
     { id: "messaging", path: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z", url: "https://wa.me/8533839002" },
@@ -30,23 +32,21 @@ export default function Home({ onShowBlogs }) {
   return (
     <main className="min-h-screen bg-gray-50">
 
-      {/* HEADER */}
       <header className="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-6 py-5">
-        {/* Logo */}
+
         <div className="w-12 h-12 bg-black flex items-center justify-center rounded-full text-white font-bold text-lg hover:bg-blue-600 transition-all cursor-pointer">
           H
         </div>
 
-        {/* Navbar Icons */}
+
         <nav className="hidden min-[675px]:flex absolute left-1/2 -translate-x-1/2">
           <div className="flex items-center gap-3 bg-black px-8 py-3 rounded-full">
             {navItems.map((item, index) => (
               <button
                 key={item.id}
                 onClick={() => {
-                  // Third icon (index 2) opens blogs page
-                  if (index === 2 && onShowBlogs) {
-                    onShowBlogs();
+                  if (index === 2) {
+                    setShowAuth(true);
                   }
                 }}
                 className="text-white hover:text-blue-500 transition-all duration-300 transform hover:scale-125 p-2"
@@ -57,7 +57,7 @@ export default function Home({ onShowBlogs }) {
           </div>
         </nav>
 
-        {/* Social Icons */}
+
         <div className="hidden min-[639px]:flex items-center gap-4">
           {socialItems.map((item, index) => (
             item.url ? (
@@ -74,9 +74,8 @@ export default function Home({ onShowBlogs }) {
               <button
                 key={item.id}
                 onClick={() => {
-                  // Third icon (index 2 - blogs/book icon) opens blogs page
-                  if (index === 2 && onShowBlogs) {
-                    onShowBlogs();
+                  if (index === 2) {
+                    setShowAuth(true);
                   }
                 }}
                 className="text-gray-600 hover:text-blue-600 transition-all duration-300 transform hover:scale-125 p-2"
@@ -88,16 +87,16 @@ export default function Home({ onShowBlogs }) {
         </div>
       </header>
 
-      {/* HERO SECTION */}
+
       <section className="min-h-screen flex flex-col items-center justify-center pt-32 px-4 text-center">
 
-        {/* Badge */}
+
         <div className="mb-8 flex items-center gap-2 bg-white px-4 py-2 border rounded-full">
           <span className="w-2 h-2 bg-green-500 rounded-full"></span>
           <span className="text-gray-700 text-sm font-medium">Open to Opportunities</span>
         </div>
 
-        {/* HEADING WITH PER-LETTER HOVER ANIMATION */}
+
         <h1
           className="text-5xl sm:text-6xl font-black text-gray-900 mb-6 transition-transform duration-300"
           style={{ transform: "scale(1)" }}
@@ -120,39 +119,39 @@ export default function Home({ onShowBlogs }) {
           </span>
         </h1>
 
-        {/* Subtitle */}
+
         <p
           className="max-w-xl text-gray-600 text-lg mb-12"
           style={{ animation: "slideUp 0.8s ease-out 0.2s both" }}
         >
-         Frontend Engineer skilled in React, Redux, Tailwind, Bootstrap, Node.js, and manual/automation testing.I also work as a freelance developer, building fast and modern web experiences.
+          Frontend Engineer skilled in React, Redux, Tailwind, Bootstrap, Node.js, and manual/automation testing.I also work as a freelance developer, building fast and modern web experiences.
           <br />currently working on my own project bugstrack.
         </p>
 
-        {/* CONNECT BUTTON */}
-<a
-  href="https://mail.google.com/mail/u/0/#sent?compose=CllgCKCDlVVzxsxpXFPGGpptWmzWtjFgVJNZMGstDWCRPFfhPdllpbfPMtbdJDHsxmTXgPDXKfL"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  <button
-    onMouseEnter={() => setIsButtonHovered(true)}
-    onMouseLeave={() => setIsButtonHovered(false)}
-    className="px-8 py-3 bg-black text-white rounded-full text-lg hover:bg-blue-600 transition-all transform hover:scale-105 mb-28"
-    style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}
-  >
-    Let's Connect
-    <span
-      className="inline-block ml-2 transition-transform"
-      style={{ transform: isButtonHovered ? "rotate(45deg)" : "rotate(0deg)" }}
-    >
-      ↗
-    </span>
-  </button>
-</a>
+
+        <a
+          href="https://mail.google.com/mail/u/0/#sent?compose=CllgCKCDlVVzxsxpXFPGGpptWmzWtjFgVJNZMGstDWCRPFfhPdllpbfPMtbdJDHsxmTXgPDXKfL"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <button
+            onMouseEnter={() => setIsButtonHovered(true)}
+            onMouseLeave={() => setIsButtonHovered(false)}
+            className="px-8 py-3 bg-black text-white rounded-full text-lg hover:bg-blue-600 transition-all transform hover:scale-105 mb-28"
+            style={{ animation: "slideUp 0.8s ease-out 0.4s both" }}
+          >
+            Let's Connect
+            <span
+              className="inline-block ml-2 transition-transform"
+              style={{ transform: isButtonHovered ? "rotate(45deg)" : "rotate(0deg)" }}
+            >
+              ↗
+            </span>
+          </button>
+        </a>
 
 
-        {/* Scroll */}
+
         <p className="text-gray-500">Explore my work</p>
 
         <button
@@ -175,13 +174,26 @@ export default function Home({ onShowBlogs }) {
         </button>
       </section>
 
-   
+
       <footer className="fixed bottom-8 left-8 text-blue-600 font-semibold cursor-pointer group">
       </footer>
 
       <div className="fixed bottom-8 right-8 text-gray-500 text-sm">
         {new Date().toLocaleTimeString()}
       </div>
+
+      {/* Auth Form Modal */}
+      {showAuth && (
+        <AuthForm
+          onAuthSuccess={(user) => {
+            setShowAuth(false);
+            if (onAuthSuccess) {
+              onAuthSuccess(user);
+            }
+          }}
+          onClose={() => setShowAuth(false)}
+        />
+      )}
 
       <style>{`
         @keyframes slideDown {
