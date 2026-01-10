@@ -1,5 +1,7 @@
-import React, { useState } from "react";
-const blogsData = [
+import React, { useState, useEffect } from "react";
+
+// Fallback static data (will be replaced by API data)
+const fallbackBlogsData = [
   {
     id: 1,
     title: "Notes from a product design vibe coding hackathon",
@@ -587,21 +589,123 @@ const categories = [
   "Interviews"
 ];
 
-export default function BlogsPage({ onBack }) {
+export default function BlogsPage({ onBack, user }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedBlog, setSelectedBlog] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [likes, setLikes] = useState({});
+  const [comments, setComments] = useState({});
+  const [newComment, setNewComment] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [blogsData, setBlogsData] = useState([]);
+  const [blogsLoading, setBlogsLoading] = useState(true);
 
+  // Fetch blogs from API
+  useEffect(() => {
+    fetchBlogs();
+  }, []);
+
+  const fetchBlogs = async () => {
+    try {
+      setBlogsLoading(true);
+      const token = localStorage.getItem("token");
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+
+      const response = await fetch("http://localhost:5000/api/blogs", {
+        headers,
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        // Handle both array and object with blogs property
+        const blogs = Array.isArray(data) ? data : (data.blogs || []);
+        setBlogsData(blogs);
+      } else {
+        // If API fails, use fallback data
+        console.warn("Failed to fetch blogs from API, using fallback data");
+        setBlogsData(fallbackBlogsData);
+      }
+    } catch (err) {
+      console.error("Error fetching blogs:", err);
+      // Use fallback data on error
+      setBlogsData(fallbackBlogsData);
+    } finally {
+      setBlogsLoading(false);
+    }
+  };
 
   const filteredBlogs = selectedCategory === "All"
     ? blogsData
     : blogsData.filter(blog => blog.category === selectedCategory);
 
 
-  const handleBlogClick = (blog) => {
+  useEffect(() => {
+    // Fetch likes and comments for all blogs when blogs are loaded
+    if (blogsData.length > 0) {
+      fetchBlogInteractions();
+    }
+  }, [selectedCategory, blogsData]);
+
+  const fetchBlogInteractions = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      const headers = token ? { Authorization: `Bearer ${token}` } : {};
+
+      // Fetch likes and comments for each blog
+      const blogsToProcess = filteredBlogs.length > 0 ? filteredBlogs : (blogsData.length > 0 ? blogsData : fallbackBlogsData);
+      const promises = blogsToProcess.map(async (blog) => {
+        const blogId = blog._id || blog.id;
+        try {
+          const [likesRes, commentsRes] = await Promise.all([
+            fetch(`http://localhost:5000/api/blogs/${blogId}/likes`, { headers }),
+            fetch(`http://localhost:5000/api/blogs/${blogId}/comments`, { headers }),
+          ]);
+
+          const likesData = likesRes.ok ? await likesRes.json() : { count: 0, liked: false };
+          const commentsData = commentsRes.ok ? await commentsRes.json() : { comments: [] };
+
+          return {
+            blogId,
+            likes: likesData.count || 0,
+            liked: likesData.liked || false,
+            comments: commentsData.comments || [],
+          };
+        } catch (err) {
+          return {
+            blogId,
+            likes: 0,
+            liked: false,
+            comments: [],
+          };
+        }
+      });
+
+      const results = await Promise.all(promises);
+      const likesMap = {};
+      const commentsMap = {};
+
+      results.forEach((result) => {
+        likesMap[result.blogId] = { count: result.likes, liked: result.liked };
+        commentsMap[result.blogId] = result.comments;
+      });
+
+      setLikes(likesMap);
+      setComments(commentsMap);
+    } catch (err) {
+      console.error("Error fetching interactions:", err);
+    }
+  };
+
+  const handleBlogClick = async (blog) => {
     setSelectedBlog(blog);
     setIsModalOpen(true);
     document.body.style.overflow = 'hidden';
+
+    // Fetch likes and comments for this specific blog if not already loaded
+    const blogId = blog._id || blog.id;
+    if (!likes[blogId] || !comments[blogId]) {
+      await fetchBlogInteractions();
+    }
   };
 
 
@@ -627,6 +731,111 @@ export default function BlogsPage({ onBack }) {
   const formatDate = (dateString) => {
     return `Published ${dateString}`;
   };
+
+  const handleLike = async (blogId) => {
+    if (!user) {
+      alert("Please login to like blogs");
+      return;
+    }
+
+    try {
+      const token = localStorage.getItem("token");
+      const response = await fetch(`http://localhost:5000/api/blogs/${blogId}/like`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setLikes((prev) => ({
+          ...prev,
+          [blogId]: {
+            count: data.likes || 0,
+            liked: data.liked || false,
+          },
+        }));
+      }
+    } catch (err) {
+      console.error("Error liking blog:", err);
+    }
+  };
+
+  const handleComment = async (blogId) => {
+    if (!user) {
+      alert("Please login to comment");
+      return;
+    }
+
+    if (!newComment.trim()) {
+      return;
+    }
+
+    try {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const response = await fetch(`http://localhost:5000/api/blogs/${blogId}/comments`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ text: newComment }),
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        setComments((prev) => ({
+          ...prev,
+          [blogId]: [...(prev[blogId] || []), data.comment],
+        }));
+        setNewComment("");
+      }
+    } catch (err) {
+      console.error("Error adding comment:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleShare = async (blog) => {
+    const shareData = {
+      title: blog.fullTitle || blog.title,
+      text: blog.content.substring(0, 200) + "...",
+      url: window.location.href,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        // Fallback: Copy to clipboard
+        await navigator.clipboard.writeText(window.location.href);
+        alert("Link copied to clipboard!");
+      }
+    } catch (err) {
+      // User cancelled or error occurred
+      if (err.name !== "AbortError") {
+        // Fallback: Copy to clipboard
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert("Link copied to clipboard!");
+        });
+      }
+    }
+  };
+
+  if (blogsLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+          <p className="text-gray-600">Loading blogs...</p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-slate-50 py-12 px-4 sm:px-6 lg:px-8">
@@ -691,7 +900,7 @@ export default function BlogsPage({ onBack }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredBlogs.map((blog) => (
             <article
-              key={blog.id}
+              key={blog._id || blog.id}
               onClick={() => handleBlogClick(blog)}
               className="bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer group"
             >
@@ -720,7 +929,15 @@ export default function BlogsPage({ onBack }) {
                 </h2>
                 <div className="flex items-center justify-between text-sm text-slate-600 mt-4">
                   <span>{blog.author}</span>
-                  <span>{blog.readTime} min</span>
+                  <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-1">
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                      <span>{likes[blog._id || blog.id]?.count || 0}</span>
+                    </div>
+                    <span>{blog.readTime} min</span>
+                  </div>
                 </div>
               </div>
             </article>
@@ -787,7 +1004,7 @@ export default function BlogsPage({ onBack }) {
               </div>
 
               <div className="p-8">
-                <div className="flex flex-wrap items-center gap-4 mb-8 pb-6 border-b border-slate-200">
+                <div className="flex flex-wrap items-center gap-4 mb-6 pb-6 border-b border-slate-200">
                   <div className="text-sm text-slate-500">
                     {formatDate(selectedBlog.date)}
                   </div>
@@ -804,7 +1021,54 @@ export default function BlogsPage({ onBack }) {
                   </div>
                 </div>
 
-                <div className="prose prose-slate max-w-none">
+                {/* Like, Comment, Share Actions */}
+                <div className="flex items-center gap-4 mb-8 pb-6 border-b border-slate-200">
+                  <button
+                    onClick={() => handleLike(selectedBlog._id || selectedBlog.id)}
+                    className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition-all ${
+                      likes[selectedBlog._id || selectedBlog.id]?.liked
+                        ? "bg-red-100 text-red-600 hover:bg-red-200"
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                    }`}
+                  >
+                    <svg
+                      className="w-5 h-5"
+                      fill={likes[selectedBlog.id]?.liked ? "currentColor" : "none"}
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+                      />
+                    </svg>
+                    <span>{likes[selectedBlog.id]?.count || 0}</span>
+                  </button>
+
+                  <button
+                    onClick={handleShare.bind(null, selectedBlog)}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg font-semibold bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all"
+                  >
+                    <svg
+                      className="w-5 h-5"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"
+                      />
+                    </svg>
+                    <span>Share</span>
+                  </button>
+                </div>
+
+                <div className="prose prose-slate max-w-none mb-8">
                   {selectedBlog.content.split('\n').map((paragraph, index) => {
                     const trimmed = paragraph.trim();
 
@@ -848,6 +1112,66 @@ export default function BlogsPage({ onBack }) {
                       );
                     }
                   })}
+                </div>
+
+                {/* Comments Section */}
+                <div className="border-t border-slate-200 pt-8">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-6">
+                    Comments ({comments[selectedBlog.id]?.length || 0})
+                  </h3>
+
+                  {/* Comment Form */}
+                  {user ? (
+                    <div className="mb-6">
+                      <textarea
+                        value={newComment}
+                        onChange={(e) => setNewComment(e.target.value)}
+                        placeholder="Write a comment..."
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none mb-3"
+                      />
+                      <button
+                        onClick={() => handleComment(selectedBlog._id || selectedBlog.id)}
+                        disabled={loading || !newComment.trim()}
+                        className="px-6 py-2 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                      >
+                        {loading ? "Posting..." : "Post Comment"}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="mb-6 p-4 bg-gray-50 rounded-lg text-center">
+                      <p className="text-gray-600 mb-2">Please login to comment</p>
+                    </div>
+                  )}
+
+                  {/* Comments List */}
+                  <div className="space-y-4">
+                    {comments[selectedBlog._id || selectedBlog.id]?.length > 0 ? (
+                      comments[selectedBlog._id || selectedBlog.id].map((comment, index) => (
+                        <div
+                          key={index}
+                          className="p-4 bg-gray-50 rounded-lg border border-gray-200"
+                        >
+                          <div className="flex items-center gap-3 mb-2">
+                            <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-semibold text-sm">
+                              {comment.user?.name?.charAt(0)?.toUpperCase() || "U"}
+                            </div>
+                            <div>
+                              <p className="font-semibold text-slate-900">
+                                {comment.user?.name || "Anonymous"}
+                              </p>
+                              <p className="text-xs text-slate-500">
+                                {new Date(comment.createdAt || Date.now()).toLocaleDateString()}
+                              </p>
+                            </div>
+                          </div>
+                          <p className="text-slate-700 ml-11">{comment.text}</p>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="text-gray-500 text-center py-4">No comments yet. Be the first to comment!</p>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

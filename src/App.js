@@ -9,6 +9,7 @@ import EducationSection from "./EducationSection";
 import SkillsStatsSection from "./SkillsStatsSection";
 import Footer from "./Footer";
 import BlogsPage from "./BlogsPage";
+import AdminBlogsPage from "./AdminBlogsPage";
 import Loader from "./Loader";
 
 function SkillsExperienceStack() {
@@ -65,16 +66,63 @@ function SkillsExperienceStack() {
 function App() {
   const [showBlogs, setShowBlogs] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [user, setUser] = useState(null);
+  const [checkingAuth, setCheckingAuth] = useState(true);
 
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 3000);
 
+    // Check if user is already logged in
+    const checkAuth = async () => {
+      try {
+        const storedUser = localStorage.getItem("user");
+        const token = localStorage.getItem("token");
+
+        if (storedUser && token) {
+          const userData = JSON.parse(storedUser);
+          setUser(userData);
+
+          // Verify token with backend
+          const response = await fetch("http://localhost:5000/api/auth/me", {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+            credentials: "include",
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            setUser(data.user || userData);
+          } else {
+            // Token invalid, clear storage
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            setUser(null);
+          }
+        }
+      } catch (err) {
+        console.error("Error checking auth:", err);
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setUser(null);
+      } finally {
+        setCheckingAuth(false);
+      }
+    };
+
+    checkAuth();
+
     return () => clearTimeout(timer);
   }, []);
 
-  if (isLoading) {
+  const handleAuthSuccess = (userData) => {
+    setUser(userData);
+    setShowBlogs(true);
+  };
+
+  if (isLoading || checkingAuth) {
     return <Loader />;
   }
 
@@ -82,7 +130,7 @@ function App() {
     <div>
       {!showBlogs ? (
         <>
-          <Home onShowBlogs={() => setShowBlogs(true)} />
+          <Home onShowBlogs={() => setShowBlogs(true)} onAuthSuccess={handleAuthSuccess} />
           
             <div className="hidden min-[639px]:block">
               <SkillsExperienceStack />
@@ -94,8 +142,10 @@ function App() {
             </div>
           
         </>
+      ) : user?.isAdmin ? (
+        <AdminBlogsPage onBack={() => setShowBlogs(false)} user={user} />
       ) : (
-        <BlogsPage onBack={() => setShowBlogs(false)} />
+        <BlogsPage onBack={() => setShowBlogs(false)} user={user} />
       )}
     </div>
   );
